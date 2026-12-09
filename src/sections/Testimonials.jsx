@@ -34,7 +34,7 @@ export default function Testimonials() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative overflow-hidden rounded-[2rem] border border-caramel/22 bg-porcelain px-7 py-12 shadow-soft md:px-16 md:py-14">
+          <div className="relative overflow-hidden rounded-none border border-caramel/22 bg-porcelain px-7 py-12 shadow-soft md:px-16 md:py-14">
             <Quote
               size={72}
               strokeWidth={1}
