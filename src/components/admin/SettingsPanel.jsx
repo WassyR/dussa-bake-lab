@@ -325,7 +325,7 @@ export default function SettingsPanel({ settings, onSave, onReset, saving, error
 
 function Card({ title, note, children }) {
   return (
-    <section className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+    <section className="rounded-none border border-caramel/22 bg-porcelain p-6">
       <h3 className="font-display text-[1.2rem] text-espresso">{title}</h3>
       {note && <p className="mt-1.5 text-[0.82rem] text-cocoa/55">{note}</p>}
       <div className="mt-5">{children}</div>

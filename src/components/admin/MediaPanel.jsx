@@ -94,7 +94,7 @@ export default function MediaPanel({ adminKey, usedUrls = [] }) {
         }}
         onClick={() => inputRef.current?.click()}
         className={classNames(
-          'flex cursor-pointer flex-col items-center justify-center rounded-[1.5rem] border-2 border-dashed px-6 py-12 text-center transition-colors',
+          'flex cursor-pointer flex-col items-center justify-center rounded-none border-2 border-dashed px-6 py-12 text-center transition-colors',
           dragging
             ? 'border-caramel bg-blush/50'
             : 'border-caramel/35 bg-porcelain hover:border-caramel hover:bg-blush/25',
@@ -151,7 +151,7 @@ export default function MediaPanel({ adminKey, usedUrls = [] }) {
           <Loader2 size={18} className="animate-spin" /> Loading your photos…
         </div>
       ) : images.length === 0 ? (
-        <div className="mt-6 rounded-[1.5rem] border border-dashed border-caramel/30 bg-porcelain/60 p-12 text-center">
+        <div className="mt-6 rounded-none border border-dashed border-caramel/30 bg-porcelain/60 p-12 text-center">
           <ImageIcon size={30} strokeWidth={1.4} className="mx-auto text-caramel" />
           <h3 className="mt-4 font-display text-xl text-espresso">No photos yet</h3>
           <p className="mx-auto mt-2 max-w-sm text-[0.9rem] leading-relaxed text-cocoa/60">
@@ -230,7 +230,7 @@ export default function MediaPanel({ adminKey, usedUrls = [] }) {
             className="absolute inset-0 bg-espresso/60 backdrop-blur-sm"
             onClick={() => setConfirming(null)}
           />
-          <div className="relative w-full max-w-sm rounded-[1.5rem] border border-caramel/25 bg-cream p-6 shadow-lift">
+          <div className="relative w-full max-w-sm rounded-none border border-caramel/25 bg-cream p-6 shadow-lift">
             <h3 className="font-display text-[1.25rem] text-espresso">Delete this photo?</h3>
             <p className="mt-2.5 text-[0.9rem] leading-relaxed text-cocoa/65">
               {usedUrls.includes(confirming.url)

@@ -89,7 +89,7 @@ export default function TrackOrder() {
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mx-auto mt-12 max-w-lg rounded-[2rem] border border-dashed border-caramel/35 bg-porcelain/60 p-10 text-center"
+              className="mx-auto mt-12 max-w-lg rounded-none border border-dashed border-caramel/35 bg-porcelain/60 p-10 text-center"
             >
               <PackageSearch size={34} strokeWidth={1.4} className="mx-auto text-caramel" />
               <h2 className="mt-5 font-display text-2xl text-espresso">No order under that code</h2>
@@ -115,7 +115,7 @@ export default function TrackOrder() {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto mt-12 max-w-4xl"
             >
-              <div className="overflow-hidden rounded-[2rem] border border-caramel/25 bg-porcelain shadow-soft">
+              <div className="overflow-hidden rounded-none border border-caramel/25 bg-porcelain shadow-soft">
                 <div className="grain relative bg-deep px-7 py-8 text-on-deep md:px-10">
                   <div className="relative z-10 flex flex-wrap items-start justify-between gap-5">
                     <div>

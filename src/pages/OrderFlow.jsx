@@ -208,7 +208,7 @@ export default function OrderFlow() {
                     onClick={() => i < step && setStep(i)}
                     disabled={i > step}
                     className={classNames(
-                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[0.75rem] font-semibold transition-all duration-300',
+                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-none border text-[0.75rem] font-semibold transition-all duration-300',
                       active && 'border-espresso bg-espresso text-cream',
                       done && 'border-caramel bg-caramel text-espresso',
                       !active && !done && 'border-caramel/30 text-cocoa/70',
@@ -321,7 +321,7 @@ export default function OrderFlow() {
                                 <button
                                   type="button"
                                   onClick={() => removeItem(item.id)}
-                                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-cocoa/70 transition-colors hover:bg-error-surface hover:text-error-foreground"
+                                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none text-cocoa/70 transition-colors hover:bg-error-surface hover:text-error-foreground"
                                   aria-label={`Remove ${item.name}`}
                                 >
                                   <Trash2 size={15} />
@@ -329,12 +329,12 @@ export default function OrderFlow() {
                               </div>
 
                               <div className="mt-3 flex items-center justify-between gap-3">
-                                <div className="flex items-center rounded-full border border-caramel/30">
+                                <div className="flex items-center rounded-none border border-caramel/30">
                                   <button
                                     type="button"
                                     onClick={() => setQuantity(item.id, item.quantity - 1)}
                                     disabled={item.quantity <= 1}
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-cocoa transition-colors hover:bg-blush disabled:opacity-35"
+                                    className="flex h-8 w-8 items-center justify-center rounded-none text-cocoa transition-colors hover:bg-blush disabled:opacity-35"
                                     aria-label={`Decrease quantity of ${item.name}`}
                                   >
                                     <Minus size={13} />
@@ -345,7 +345,7 @@ export default function OrderFlow() {
                                   <button
                                     type="button"
                                     onClick={() => setQuantity(item.id, item.quantity + 1)}
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-cocoa transition-colors hover:bg-blush"
+                                    className="flex h-8 w-8 items-center justify-center rounded-none text-cocoa transition-colors hover:bg-blush"
                                     aria-label={`Increase quantity of ${item.name}`}
                                   >
                                     <Plus size={13} />
@@ -809,7 +809,7 @@ export default function OrderFlow() {
 
           {/* ------------------------------------------- summary */}
           <aside className="lg:sticky lg:top-32 lg:self-start">
-            <div className="rounded-[1.75rem] border border-caramel/25 bg-porcelain p-6 shadow-soft">
+            <div className="rounded-none border border-caramel/25 bg-porcelain p-6 shadow-soft">
               <h2 className="font-display text-[1.25rem] text-espresso">Order summary</h2>
 
               <dl className="mt-5 space-y-3 text-[0.9rem]">

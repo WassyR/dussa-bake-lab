@@ -119,7 +119,7 @@ export default function OrdersPanel({
 
         {/* ------------------------------------------------- orders */}
         {visible.length === 0 ? (
-          <div className="mt-10 rounded-[2rem] border border-dashed border-caramel/35 bg-porcelain/60 p-14 text-center">
+          <div className="mt-10 rounded-none border border-dashed border-caramel/35 bg-porcelain/60 p-14 text-center">
             <h2 className="font-display text-xl text-espresso">
               {orders.length === 0 ? 'No orders yet' : 'Nothing matches that filter'}
             </h2>

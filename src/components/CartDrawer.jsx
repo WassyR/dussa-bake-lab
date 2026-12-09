@@ -58,7 +58,7 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={closeCart}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-caramel/30 text-espresso transition-colors hover:bg-blush/60"
+                className="flex h-10 w-10 items-center justify-center rounded-none border border-caramel/30 text-espresso transition-colors hover:bg-blush/60"
                 aria-label="Close basket"
               >
                 <X size={18} strokeWidth={1.7} />
@@ -67,7 +67,7 @@ export default function CartDrawer() {
 
             {items.length === 0 ? (
               <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-blush/70 text-caramel">
+                <div className="flex h-20 w-20 items-center justify-center rounded-none bg-blush/70 text-caramel">
                   <ShoppingBag size={30} strokeWidth={1.4} />
                 </div>
                 <div>
@@ -123,11 +123,11 @@ export default function CartDrawer() {
                         )}
 
                         <div className="mt-2.5 flex items-center justify-between gap-2">
-                          <div className="flex items-center rounded-full border border-caramel/30">
+                          <div className="flex items-center rounded-none border border-caramel/30">
                             <button
                               type="button"
                               onClick={() => setQuantity(item.id, item.quantity - 1)}
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-cocoa transition-colors hover:bg-blush/70 disabled:opacity-35"
+                              className="flex h-7 w-7 items-center justify-center rounded-none text-cocoa transition-colors hover:bg-blush/70 disabled:opacity-35"
                               disabled={item.quantity <= 1}
                               aria-label={`Decrease quantity of ${item.name}`}
                             >
@@ -137,7 +137,7 @@ export default function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => setQuantity(item.id, item.quantity + 1)}
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-cocoa transition-colors hover:bg-blush/70"
+                              className="flex h-7 w-7 items-center justify-center rounded-none text-cocoa transition-colors hover:bg-blush/70"
                               aria-label={`Increase quantity of ${item.name}`}
                             >
                               <Plus size={13} />
@@ -151,7 +151,7 @@ export default function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => removeItem(item.id)}
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-cocoa/70 transition-colors hover:bg-error-surface hover:text-error-foreground"
+                              className="flex h-7 w-7 items-center justify-center rounded-none text-cocoa/70 transition-colors hover:bg-error-surface hover:text-error-foreground"
                               aria-label={`Remove ${item.name}`}
                             >
                               <Trash2 size={14} />
@@ -170,9 +170,9 @@ export default function CartDrawer() {
                         Add <strong className="text-espresso">{money(shortfall)}</strong> more for free
                         delivery in Kigali
                       </p>
-                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-blush">
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-none bg-blush">
                         <motion.div
-                          className="h-full rounded-full bg-gradient-to-r from-caramel to-gold"
+                          className="h-full rounded-none bg-caramel"
                           initial={{ width: 0 }}
                           animate={{ width: `${progress}%` }}
                           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}

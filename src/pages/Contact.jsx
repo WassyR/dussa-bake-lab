@@ -140,7 +140,7 @@ export default function Contact() {
                         ? "noreferrer noopener"
                         : undefined
                     }
-                    className="group flex h-full flex-col rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-caramel/50 hover:shadow-soft"
+                    className="group flex h-full flex-col rounded-none border border-caramel/22 bg-porcelain p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-caramel/50 hover:shadow-soft"
                   >
                     <span
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl ${c.accent} transition-transform duration-400 group-hover:scale-110`}
@@ -272,7 +272,7 @@ export default function Contact() {
 
             {/* --------------------------------------- practical */}
             <div className="space-y-5">
-              <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+              <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
                 <div className="flex items-center gap-3">
                   <MapPin
                     size={18}
@@ -297,7 +297,7 @@ export default function Contact() {
                 </Button>
               </div>
 
-              <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+              <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
                 <div className="flex items-center gap-3">
                   <Clock size={18} strokeWidth={1.7} className="text-caramel" />
                   <h3 className="font-display text-[1.15rem] text-espresso">
@@ -317,7 +317,7 @@ export default function Contact() {
                 </ul>
               </div>
 
-              <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+              <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
                 <h3 className="font-display text-[1.15rem] text-espresso">
                   Delivery zones
                 </h3>

@@ -24,7 +24,7 @@ export default function CakeQuote({ product }) {
   ].filter(Boolean).join('\n')
 
   return (
-    <div className="mt-9 space-y-6 rounded-[1.5rem] border border-caramel/25 bg-porcelain p-5 sm:p-7">
+    <div className="mt-9 space-y-6 rounded-none border border-caramel/25 bg-porcelain p-5 sm:p-7">
       <div>
         <p className="eyebrow text-caramel">{startingPrice ? 'Starts from' : 'Made to order'}</p>
         <p className="mt-2 font-display text-[2rem] leading-tight text-espresso">

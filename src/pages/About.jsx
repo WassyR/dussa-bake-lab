@@ -63,9 +63,9 @@ export default function About() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto max-w-md rounded-[2.5rem] border border-caramel/25 bg-gradient-to-br from-blush/70 to-porcelain p-8 shadow-soft"
+              className="mx-auto max-w-md rounded-none border border-caramel/25 bg-gradient-to-br from-blush/70 to-porcelain p-8 shadow-soft"
             >
-              <BrandLogo className="aspect-square w-full !rounded-[1.5rem]" />
+              <BrandLogo className="aspect-square w-full !rounded-none" />
             </motion.div>
           </div>
 
@@ -112,18 +112,24 @@ export default function About() {
           />
           <Flourish className="mt-8" />
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid border-t border-espresso/12 sm:grid-cols-2 lg:grid-cols-4">
             {PRINCIPLES.map((p, i) => {
               const Icon = p.icon
               return (
-                <Reveal key={p.title} delay={i * 0.08}>
-                  <div className="h-full rounded-[1.75rem] border border-caramel/22 bg-porcelain p-7 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-soft">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blush text-choco">
-                      <Icon size={21} strokeWidth={1.6} />
-                    </div>
-                    <h3 className="mt-5 font-display text-[1.15rem] text-espresso">{p.title}</h3>
-                    <p className="mt-2.5 text-[0.875rem] leading-relaxed text-cocoa/65">{p.body}</p>
-                  </div>
+                <Reveal
+                  key={p.title}
+                  delay={i * 0.08}
+                  className={[
+                    'border-b border-espresso/12 py-9 sm:pr-8 lg:border-b-0',
+                    i % 2 === 1 ? 'sm:border-l sm:pl-8' : '',
+                    i > 0 ? 'lg:border-l lg:pl-8' : '',
+                  ].join(' ')}
+                >
+                  <Icon size={20} strokeWidth={1.3} className="text-caramel" aria-hidden="true" />
+                  <h3 className="mt-6 font-sans text-[0.72rem] font-medium uppercase tracking-[0.18em] text-espresso">
+                    {p.title}
+                  </h3>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-cocoa/75">{p.body}</p>
                 </Reveal>
               )
             })}
@@ -168,45 +174,34 @@ export default function About() {
       </Section>
 
       {/* ---------------------------------------------------- values */}
-      <Section className="grain relative overflow-hidden bg-deep text-on-deep">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 top-0 h-[30rem] w-[30rem] rounded-full bg-accent-soft/14 blur-3xl"
-        />
-        <div className="container-x relative z-10 grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
-            <p className="script text-[clamp(2.2rem,5vw,3.2rem)] leading-none text-accent">
-              {BRAND.script}
-            </p>
-            <h2 className="mt-6 text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.1]">
-              Made with you in mind
+      <Section className="border-t border-espresso/10 bg-cream">
+        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-caramel">{BRAND.script}</p>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-light leading-[1.1] text-espresso">
+              Made with you <span className="italic text-caramel">in mind</span>
             </h2>
-            <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-on-deep/60">
+            <p className="mt-6 max-w-md font-display text-[1.1rem] font-light leading-[1.7] text-cocoa/85">
               Here is what matters to us when we make something for you.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button to="/creations" variant="gold" sheen>
-                See the menu
-              </Button>
-              <Button
-                to="/contact"
-                variant="outlineLight"
-              >
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button to="/creations">See the menu</Button>
+              <Button to="/contact" variant="outline">
                 Talk to us
               </Button>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <ul className="border-b border-espresso/12 lg:col-span-6 lg:col-start-7">
             {VALUES.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.07}>
-                <div className="h-full rounded-2xl border border-on-deep/14 bg-on-deep/6 p-6">
-                  <h3 className="font-display text-[1.1rem] text-accent">{v.title}</h3>
-                  <p className="mt-2 text-[0.875rem] leading-relaxed text-on-deep/60">{v.body}</p>
+              <Reveal key={v.title} delay={i * 0.07} as="li">
+                <div className="grid gap-1 border-t border-espresso/12 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+                  <h3 className="font-display text-[1.2rem] font-light text-espresso">{v.title}</h3>
+                  <p className="text-[0.9rem] leading-relaxed text-cocoa/75">{v.body}</p>
                 </div>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </Section>
 

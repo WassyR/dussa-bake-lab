@@ -84,7 +84,7 @@ export default function Confirmation() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-accent/40 bg-accent/15 text-accent"
+            className="mx-auto flex h-20 w-20 items-center justify-center rounded-none border border-accent/40 bg-accent/15 text-accent"
           >
             <Check size={34} strokeWidth={2.2} />
           </motion.div>
@@ -107,7 +107,7 @@ export default function Confirmation() {
               <button
                 type="button"
                 onClick={copyCode}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-on-deep/22 text-on-deep/70 transition-colors hover:border-accent hover:text-accent"
+                className="flex h-10 w-10 items-center justify-center rounded-none border border-on-deep/22 text-on-deep/70 transition-colors hover:border-accent hover:text-accent"
                 aria-label="Copy order code"
               >
                 {copied ? <Check size={16} strokeWidth={2.4} /> : <Copy size={16} strokeWidth={1.8} />}
@@ -217,7 +217,7 @@ export default function Confirmation() {
               </div>
 
               <div>
-                <div className="rounded-[1.75rem] border border-caramel/25 bg-porcelain p-6 shadow-soft">
+                <div className="rounded-none border border-caramel/25 bg-porcelain p-6 shadow-soft">
                   <div className="flex items-center justify-between gap-4">
                     <h2 className="font-display text-[1.25rem] text-espresso">Order details</h2>
                     <button
@@ -298,7 +298,7 @@ export default function Confirmation() {
               </div>
             </div>
           ) : (
-            <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-caramel/35 bg-porcelain/60 p-10 text-center">
+            <div className="mx-auto max-w-lg rounded-none border border-dashed border-caramel/35 bg-porcelain/60 p-10 text-center">
               <h2 className="font-display text-2xl text-espresso">
                 We could not load order {code}
               </h2>

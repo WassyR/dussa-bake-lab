@@ -141,7 +141,7 @@ export default function ProductDetail() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden rounded-[2rem] border border-caramel/22 bg-gradient-to-br from-blush/70 to-porcelain p-6 shadow-soft"
+              className="relative overflow-hidden bg-blush"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -158,13 +158,14 @@ export default function ProductDetail() {
                     alt={product.name}
                     seed={product.slug}
                     loading="eager"
+                    className="!aspect-[4/5]"
                   />
                 </motion.div>
               </AnimatePresence>
 
-              <div className="absolute left-6 top-6 flex flex-col gap-2">
+              <div className="absolute left-4 top-4 flex flex-col gap-2">
                 {product.bestseller && <Pill tone="dark">Featured</Pill>}
-                {product.customBrief && <Pill tone="gold">Custom design</Pill>}
+                {product.customBrief && <Pill tone="cream">Custom design</Pill>}
               </div>
             </motion.div>
             {!product.photo && (
@@ -270,7 +271,7 @@ export default function ProductDetail() {
                       onClick={() => setFlavorId(f.id)}
                       aria-pressed={flavorId === f.id}
                       className={classNames(
-                        'flex items-center gap-2 rounded-full border px-4 py-2.5 text-[0.83rem] transition-all duration-300',
+                        'flex items-center gap-2 rounded-none border px-4 py-2.5 text-[0.83rem] transition-all duration-300',
                         flavorId === f.id
                           ? 'border-caramel bg-caramel/18 font-medium text-espresso'
                           : 'border-caramel/25 bg-porcelain text-cocoa/75 hover:border-caramel',
@@ -307,7 +308,7 @@ export default function ProductDetail() {
                       onClick={() => setFrostingId(f.id)}
                       aria-pressed={frostingId === f.id}
                       className={classNames(
-                        'rounded-full border px-4 py-2.5 text-[0.83rem] transition-all duration-300',
+                        'rounded-none border px-4 py-2.5 text-[0.83rem] transition-all duration-300',
                         frostingId === f.id
                           ? 'border-caramel bg-caramel/18 font-medium text-espresso'
                           : 'border-caramel/25 bg-porcelain text-cocoa/75 hover:border-caramel',
@@ -405,7 +406,7 @@ export default function ProductDetail() {
             )}
 
             {/* ------------------------------------------ add to bag */}
-            <div className="mt-10 rounded-[1.5rem] border border-caramel/25 bg-porcelain p-5 shadow-soft">
+            <div className="mt-10 rounded-none border border-caramel/25 bg-porcelain p-5 shadow-soft">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="text-[0.72rem] uppercase tracking-[0.14em] text-cocoa/70">
@@ -416,12 +417,12 @@ export default function ProductDetail() {
                   </p>
                 </div>
 
-                <div className="flex items-center rounded-full border border-caramel/30 bg-cream">
+                <div className="flex items-center rounded-none border border-caramel/30 bg-cream">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1}
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-cocoa transition-colors hover:bg-blush disabled:opacity-35"
+                    className="flex h-11 w-11 items-center justify-center rounded-none text-cocoa transition-colors hover:bg-blush disabled:opacity-35"
                     aria-label="Decrease quantity"
                   >
                     <Minus size={15} />
@@ -430,7 +431,7 @@ export default function ProductDetail() {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-cocoa transition-colors hover:bg-blush"
+                    className="flex h-11 w-11 items-center justify-center rounded-none text-cocoa transition-colors hover:bg-blush"
                     aria-label="Increase quantity"
                   >
                     <Plus size={15} />
@@ -543,7 +544,7 @@ function ProductSkeleton() {
   return (
     <div className="bg-cream pb-24 pt-32">
       <div className="container-x grid gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="aspect-square animate-pulse rounded-[2rem] bg-blush/60" />
+        <div className="aspect-square animate-pulse rounded-none bg-blush/60" />
         <div className="space-y-4">
           <div className="h-4 w-24 animate-pulse rounded bg-blush/60" />
           <div className="h-12 w-3/4 animate-pulse rounded bg-blush/60" />

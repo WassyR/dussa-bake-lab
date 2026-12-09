@@ -19,8 +19,8 @@ export default function Home() {
       <Hero />
       <Marquee items={MARQUEE_WORDS} tone="light" duration={44} />
       <CategoryShowcase />
-      <StorySection />
       <Bestsellers />
+      <StorySection />
       <ProcessSection />
       <OccasionFinder />
       <GalleryStrip />

@@ -1,166 +1,197 @@
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { CalendarCheck, Mail, MapPin, Phone, Truck, Wallet } from 'lucide-react'
 import { InstagramIcon, WhatsAppIcon } from './BrandIcons'
 import { BrandLogo } from './BrandMark'
 import { NAV_LINKS } from '../data/site'
 import { useCatalog } from '../context/CatalogContext'
 import { whatsappEnquiryLink } from '../lib/orders'
-import { Flourish } from './ui'
+import { money } from '../lib/format'
 
+/**
+ * The maison footer: a reassurance strip with thin line icons (as at Pierre
+ * Hermé and Poilâne), quiet columns between hairlines, and the name set very
+ * large across the foot of the page (as at Du Pain et des Idées and Poilâne).
+ * Everything the strip claims comes from the bakery's own settings.
+ */
 export default function Footer() {
   const { brand, contact, hours, fulfilment, categories } = useCatalog()
   const year = new Date().getFullYear()
   const instagramUrl = contact.instagramUrl || `https://www.instagram.com/${contact.instagram}`
   const phoneHref = contact.phoneHref || `tel:+${contact.whatsapp}`
+  const lead = fulfilment.leadDays?.standard ?? 2
+
+  const promises = [
+    {
+      icon: CalendarCheck,
+      title: 'Baked to order',
+      line: `${lead} days’ notice for most orders`,
+    },
+    {
+      icon: Truck,
+      title: `Delivery in ${brand.city}`,
+      line: fulfilment.freeDeliveryOver
+        ? `Free over ${money(fulfilment.freeDeliveryOver)}`
+        : `From ${money(fulfilment.deliveryFee)}`,
+    },
+    {
+      icon: Wallet,
+      title: 'Pay your way',
+      line: fulfilment.payments.slice(0, 3).join(', '),
+    },
+    {
+      icon: MapPin,
+      title: 'Made by hand',
+      line: `In ${brand.city}, ${brand.country}`,
+    },
+  ]
 
   return (
-    <footer className="grain relative overflow-hidden bg-deep text-on-deep">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-accent-soft/16 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-52 right-0 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-3xl"
-      />
+    <footer className="bg-deep text-on-deep">
+      {/* ------------------------------------------------ promises */}
+      <div className="border-y border-on-deep/12">
+        <ul className="container-x grid grid-cols-2 lg:grid-cols-4">
+          {promises.map(({ icon: Icon, title, line }, i) => (
+            <li
+              key={title}
+              className={[
+                'flex flex-col items-center px-3 py-9 text-center',
+                i % 2 === 1 ? 'border-l border-on-deep/12' : '',
+                i >= 2 ? 'border-t border-on-deep/12 lg:border-t-0' : '',
+                i === 2 ? 'lg:border-l' : '',
+              ].join(' ')}
+            >
+              <Icon size={22} strokeWidth={1.1} className="text-accent" aria-hidden="true" />
+              <p className="eyebrow mt-4 text-[0.62rem] text-on-deep">{title}</p>
+              <p className="mt-1.5 text-[0.78rem] text-on-deep/65">{line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <div className="container-x relative z-10 py-20">
-        <div className="text-center">
-          <p className="script text-[clamp(2.4rem,6vw,3.6rem)] leading-none text-accent">
-            {brand.script}
+      {/* ------------------------------------------------- columns */}
+      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+        <div>
+          <Link to="/" aria-label="Dussa BakeLab — home" className="inline-block">
+            <BrandLogo className="h-32 w-32" />
+          </Link>
+          <p className="mt-6 max-w-xs font-display text-[1.25rem] font-light leading-snug text-on-deep">
+            {brand.description}
           </p>
-          <Flourish className="mt-7" tone="text-caramel" />
+          <div className="mt-7 flex gap-5 text-on-deep/80">
+            <a
+              href={whatsappEnquiryLink()}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="transition-opacity hover:opacity-60"
+              aria-label="Message Dussa BakeLab on WhatsApp"
+            >
+              <WhatsAppIcon size={19} />
+            </a>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="transition-opacity hover:opacity-60"
+              aria-label="Dussa BakeLab on Instagram"
+            >
+              <InstagramIcon size={19} strokeWidth={1.4} />
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              className="transition-opacity hover:opacity-60"
+              aria-label="Email Dussa BakeLab"
+            >
+              <Mail size={19} strokeWidth={1.4} />
+            </a>
+          </div>
         </div>
 
-        <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
-            <div className="flex items-center gap-3">
-              <Link to="/" aria-label="Dussa BakeLab — home">
-                <BrandLogo className="h-52 w-52" />
+        <nav aria-label="Menu">
+          <h3 className="eyebrow text-[0.62rem] text-accent">Our menu</h3>
+          <ul className="mt-5 space-y-3 text-[0.88rem]">
+            {categories.map((c) => (
+              <li key={c.id}>
+                <Link
+                  to={`/creations?category=${c.id}`}
+                  className="text-on-deep/75 transition-colors hover:text-on-deep"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h3 className="eyebrow text-[0.62rem] text-accent">The bakery</h3>
+          <ul className="mt-5 space-y-3 text-[0.88rem]">
+            {NAV_LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="text-on-deep/75 transition-colors hover:text-on-deep">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/admin" className="text-on-deep/75 transition-colors hover:text-on-deep">
+                Bakery dashboard
               </Link>
-            </div>
-            <p className="mt-5 max-w-xs text-[0.9rem] leading-relaxed text-on-deep/60">
-              {brand.description}
-            </p>
-            <div className="mt-6 flex gap-3">
-              <a
-                href={whatsappEnquiryLink()}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-on-deep/20 text-on-deep/80 transition-all hover:border-accent hover:bg-accent hover:text-accent-contrast"
-                aria-label="Message Dussa BakeLab on WhatsApp"
-              >
-                <WhatsAppIcon size={18} />
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3 className="eyebrow text-[0.62rem] text-accent">Get in touch</h3>
+          <ul className="mt-5 space-y-3 text-[0.88rem] text-on-deep/75">
+            <li>
+              <a href={phoneHref} className="flex items-center gap-3 transition-colors hover:text-on-deep">
+                <Phone size={14} strokeWidth={1.4} className="shrink-0" />
+                {contact.phoneDisplay}
               </a>
+            </li>
+            <li>
               <a
                 href={instagramUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-on-deep/20 text-on-deep/80 transition-all hover:border-accent hover:bg-accent hover:text-accent-contrast"
-                aria-label="Dussa BakeLab on Instagram"
+                className="flex items-center gap-3 transition-colors hover:text-on-deep"
               >
-                <InstagramIcon size={18} strokeWidth={1.7} />
+                <InstagramIcon size={14} strokeWidth={1.4} className="shrink-0" />@{contact.instagram}
               </a>
-              <a
-                href={`mailto:${contact.email}`}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-on-deep/20 text-on-deep/80 transition-all hover:border-accent hover:bg-accent hover:text-accent-contrast"
-                aria-label="Email Dussa BakeLab"
-              >
-                <Mail size={18} strokeWidth={1.7} />
-              </a>
-            </div>
-          </div>
+            </li>
+            <li className="flex items-center gap-3">
+              <MapPin size={14} strokeWidth={1.4} className="shrink-0" />
+              {contact.location}
+            </li>
+          </ul>
 
-          <nav aria-label="Menu">
-            <h3 className="eyebrow text-accent">Our menu</h3>
-            <ul className="mt-5 space-y-3 text-[0.9rem]">
-              {categories.map((c) => (
-                <li key={c.id}>
-                  <Link
-                    to={`/creations?category=${c.id}`}
-                    className="text-on-deep/65 transition-colors hover:text-accent"
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Company">
-            <h3 className="eyebrow text-accent">Useful links</h3>
-            <ul className="mt-5 space-y-3 text-[0.9rem]">
-              {NAV_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="text-on-deep/65 transition-colors hover:text-accent">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link to="/admin" className="text-on-deep/65 transition-colors hover:text-accent">
-                  Bakery dashboard
-                </Link>
+          <h3 className="eyebrow mt-9 text-[0.62rem] text-accent">Kitchen hours</h3>
+          <ul className="mt-4 space-y-2 text-[0.8rem] text-on-deep/75">
+            {hours.map((h) => (
+              <li key={h.day} className="flex justify-between gap-4">
+                <span>{h.day}</span>
+                <span className="text-right">{h.time}</span>
               </li>
-            </ul>
-          </nav>
-
-          <div>
-            <h3 className="eyebrow text-accent">Get in touch</h3>
-            <ul className="mt-5 space-y-4 text-[0.9rem]">
-              <li>
-                <a
-                  href={phoneHref}
-                  className="flex items-start gap-3 text-on-deep/65 transition-colors hover:text-accent"
-                >
-                  <Phone size={16} strokeWidth={1.7} className="mt-0.5 shrink-0 text-caramel" />
-                  {contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex items-start gap-3 text-on-deep/65 transition-colors hover:text-accent"
-                >
-                  <InstagramIcon size={16} strokeWidth={1.7} className="mt-0.5 shrink-0 text-caramel" />
-                  @{contact.instagram}
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-on-deep/65">
-                <MapPin size={16} strokeWidth={1.7} className="mt-0.5 shrink-0 text-caramel" />
-                {contact.location}
-              </li>
-            </ul>
-
-            <h3 className="eyebrow mt-8 text-accent">Kitchen hours</h3>
-            <ul className="mt-4 space-y-2 text-[0.8rem] text-on-deep/72">
-              {hours.map((h) => (
-                <li key={h.day} className="flex justify-between gap-4">
-                  <span>{h.day}</span>
-                  <span className="text-on-deep/75">{h.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            ))}
+          </ul>
         </div>
+      </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-y border-on-deep/12 py-5 text-center text-[0.72rem] tracking-[0.12em] text-on-deep/67 uppercase">
-          {fulfilment.payments.map((p) => (
-            <span key={p}>{p}</span>
-          ))}
-        </div>
+      {/* ------------------------------------------- the wordmark */}
+      <div className="container-x overflow-hidden border-t border-on-deep/12 pt-8">
+        <p
+          aria-hidden="true"
+          className="select-none whitespace-nowrap text-center font-sans text-[clamp(1.6rem,8.4vw,10.5rem)] md:text-[clamp(2.4rem,10.6vw,10.5rem)] font-light uppercase leading-[0.9] tracking-[0.06em] text-on-deep"
+        >
+          {brand.name}
+        </p>
+      </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 text-[0.78rem] text-on-deep/67 md:flex-row">
-          <p>
-            © {year} {brand.name}. Baked in {brand.city}, {brand.country}.
-          </p>
-          <p className="flex items-center gap-2">
-            <span className="h-1 w-1 rounded-full bg-caramel" aria-hidden="true" />
-            {`${brand.city}, ${brand.country}`}
-          </p>
-        </div>
+      <div className="container-x flex flex-col items-center justify-between gap-3 py-7 text-[0.72rem] text-on-deep/65 md:flex-row">
+        <p>
+          © {year} {brand.name} · {brand.city}, {brand.country}
+        </p>
+        <p className="eyebrow text-[0.58rem] text-on-deep/60">{fulfilment.payments.join(' · ')}</p>
       </div>
     </footer>
   )

@@ -7,52 +7,45 @@ import { classNames } from '../lib/format'
 /* Button                                                              */
 /* ------------------------------------------------------------------ */
 
+/* Maison buttons: square, slim, spaced capitals, and they invert on hover
+   rather than lift or glow. */
 const VARIANTS = {
   primary:
-    'bg-espresso text-cream hover:bg-cocoa shadow-soft hover:shadow-lift border border-espresso',
-  gold: 'bg-accent text-accent-contrast hover:opacity-90 shadow-soft hover:shadow-lift border border-accent',
+    'bg-espresso text-cream border border-espresso hover:bg-transparent hover:text-espresso',
+  gold: 'bg-accent text-accent-contrast border border-accent hover:bg-transparent hover:text-accent',
   outline:
-    'bg-transparent text-espresso border border-espresso/25 hover:border-espresso hover:bg-espresso/5',
+    'bg-transparent text-espresso border border-espresso/70 hover:bg-espresso hover:text-cream',
   /** Outline sibling for the "deep" sections. Keeps its own colours so it never
    *  collides with `outline`'s dark text, and follows the chosen theme. */
   outlineLight:
-    'bg-transparent text-on-deep border border-on-deep/30 hover:border-on-deep/70 hover:bg-on-deep/10',
-  light:
-    'bg-porcelain text-espresso border border-caramel/25 hover:bg-blush shadow-soft hover:shadow-lift',
-  ghost: 'bg-transparent text-espresso hover:bg-espresso/6 border border-transparent',
-  danger: 'bg-transparent text-error-foreground border border-error-foreground/35 hover:bg-error-surface',
+    'bg-transparent text-on-deep border border-on-deep/60 hover:bg-on-deep hover:text-deep',
+  light: 'bg-porcelain text-espresso border border-espresso/15 hover:border-espresso',
+  ghost: 'bg-transparent text-espresso border border-transparent hover:border-espresso/25',
+  danger: 'bg-transparent text-error-foreground border border-error-foreground/50 hover:bg-error-surface',
 }
 
 const SIZES = {
-  sm: 'h-10 px-4 text-[0.8rem]',
-  md: 'h-12 px-6 text-[0.875rem]',
-  lg: 'h-14 px-8 text-[0.9375rem]',
+  sm: 'h-10 px-5 text-[0.66rem]',
+  md: 'h-11 px-7 text-[0.68rem]',
+  lg: 'h-12 px-9 text-[0.7rem]',
 }
 
 export const Button = forwardRef(function Button(
+  // `sheen` is accepted and ignored: the shimmer belonged to the old style.
+  // eslint-disable-next-line no-unused-vars
   { variant = 'primary', size = 'md', className = '', to, href, sheen = false, children, ...rest },
   ref,
 ) {
   const cls = classNames(
-    'group relative inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.02em]',
-    'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]',
+    'group relative inline-flex items-center justify-center gap-2.5 rounded-none font-sans font-medium uppercase tracking-[0.2em]',
+    'transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
     'disabled:pointer-events-none disabled:opacity-45',
     VARIANTS[variant] || VARIANTS.primary,
     SIZES[size] || SIZES.md,
     className,
   )
 
-  const inner = (
-    <>
-      {sheen && (
-        <span
-          aria-hidden="true"
-          className="sheen pointer-events-none absolute inset-0 rounded-full"
-        />
-      )}
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </>
-  )
+  const inner = <span className="relative z-10 inline-flex items-center gap-2.5">{children}</span>
 
   if (to) {
     return (
@@ -154,13 +147,9 @@ export const revealItem = {
 /* Section scaffolding                                                 */
 /* ------------------------------------------------------------------ */
 
+/** Section label in small spaced capitals — no ornament, as in the maisons. */
 export function Eyebrow({ children, className = '', tone = 'text-caramel' }) {
-  return (
-    <p className={classNames('eyebrow flex items-center gap-3', tone, className)}>
-      <span aria-hidden="true" className="h-px w-8 bg-current opacity-50" />
-      {children}
-    </p>
-  )
+  return <p className={classNames('eyebrow', tone, className)}>{children}</p>
 }
 
 export function SectionHeading({
@@ -189,7 +178,7 @@ export function SectionHeading({
       {title && (
         <h2
           className={classNames(
-            'mt-5 text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05]',
+            'mt-4 text-[clamp(2rem,4.2vw,3.25rem)] font-light leading-[1.08]',
             dark ? 'text-espresso' : 'text-on-deep',
           )}
         >
@@ -199,8 +188,8 @@ export function SectionHeading({
       {lead && (
         <p
           className={classNames(
-            'mt-5 text-[1.0625rem] leading-relaxed',
-            dark ? 'text-cocoa/80' : 'text-on-deep/80',
+            'mt-5 font-display text-[1.125rem] font-light leading-[1.7]',
+            dark ? 'text-cocoa/85' : 'text-on-deep/85',
           )}
         >
           {lead}
@@ -252,7 +241,7 @@ export function Pill({ children, className = '', tone = 'cream' }) {
   return (
     <span
       className={classNames(
-        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.6875rem] font-medium tracking-[0.08em] uppercase',
+        'inline-flex items-center gap-1.5 border px-2.5 py-1 text-[0.625rem] font-medium tracking-[0.16em] uppercase',
         tones[tone] || tones.cream,
         className,
       )}
@@ -262,15 +251,11 @@ export function Pill({ children, className = '', tone = 'cream' }) {
   )
 }
 
-/** Ornamental divider — a small whisk-and-rule flourish between sections. */
+/** Divider between a heading and what follows: a single short hairline. */
 export function Flourish({ className = '', tone = 'text-caramel' }) {
   return (
-    <div className={classNames('flex items-center justify-center gap-4', tone, className)} aria-hidden="true">
-      <span className="h-px w-16 bg-current opacity-30 md:w-28" />
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2.5l1.9 5.5 5.6.6-4.2 3.7 1.2 5.6L12 15.1 7.5 17.9l1.2-5.6-4.2-3.7 5.6-.6z" fill="currentColor" opacity="0.85" />
-      </svg>
-      <span className="h-px w-16 bg-current opacity-30 md:w-28" />
+    <div className={classNames('flex justify-center', tone, className)} aria-hidden="true">
+      <span className="h-px w-12 bg-current opacity-50" />
     </div>
   )
 }
@@ -281,7 +266,9 @@ export function Marquee({ items, className = '', duration = 38, tone = 'dark' })
     <div
       className={classNames(
         'pause-on-hover relative flex overflow-hidden',
-        tone === 'dark' ? 'bg-espresso text-cream' : 'bg-blush text-cocoa',
+        tone === 'dark'
+          ? 'bg-espresso text-cream'
+          : 'border-y border-espresso/12 bg-cream text-cocoa',
         className,
       )}
     >
@@ -291,10 +278,8 @@ export function Marquee({ items, className = '', duration = 38, tone = 'dark' })
       >
         {doubled.map((item, i) => (
           <span key={i} className="flex items-center">
-            <span className="eyebrow px-7 py-4 text-[0.7rem] opacity-90 md:px-10">{item}</span>
-            <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" className="opacity-55">
-              <circle cx="4" cy="4" r="4" fill="currentColor" />
-            </svg>
+            <span className="eyebrow px-8 py-5 text-[0.68rem] md:px-12">{item}</span>
+            <span aria-hidden="true" className="h-px w-6 bg-current opacity-35" />
           </span>
         ))}
       </div>
