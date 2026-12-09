@@ -1,90 +1,67 @@
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import CreationImage from '../components/CreationImage'
-import { Button, Reveal, Section, SectionHeading } from '../components/ui'
-import { STATS, VALUES } from '../data/content'
+import { Reveal, Section } from '../components/ui'
+import { VALUES } from '../data/content'
 
+/**
+ * The story, laid out like a Du Pain et des Idées spread: one large
+ * photograph, the words set apart with plenty of air, the values as a list
+ * between hairlines, and a small second photograph placed off to one side.
+ * No frames, no overlaps, no collage — the asymmetry does the work.
+ */
 export default function StorySection() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const driftUp = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 60, reduce ? 0 : -60])
-  const driftDown = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : -40, reduce ? 0 : 40])
-
   return (
-    <Section ref={ref} className="relative overflow-hidden bg-blush/45">
-      <div className="container-x grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
-        {/* --------------------------------------------- collage */}
-        <div className="relative order-2 lg:order-1">
-          <motion.div style={{ y: driftUp }} className="relative z-10 mx-auto max-w-sm">
-            <div className="overflow-hidden rounded-[2rem] border border-caramel/25 bg-gradient-to-br from-porcelain to-blush/70 p-4 shadow-soft">
-              <CreationImage art="cakeSlice" flavorArt="chocolate" seed="story-slice" alt="A slice of cake" className="w-full rounded-2xl" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            style={{ y: driftDown }}
-            className="absolute -right-2 -top-6 z-20 w-32 md:w-40"
-          >
-            <div className="overflow-hidden rounded-[1.5rem] border border-caramel/25 bg-porcelain p-2 shadow-lift">
-              <CreationImage art="cupcake" flavorArt="vanilla" seed="story-cupcake" alt="A decorated cupcake" className="w-full rounded-xl" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            style={{ y: driftDown }}
-            className="absolute -bottom-8 -left-2 z-20 w-28 md:w-36"
-          >
-            <div className="overflow-hidden rounded-[1.5rem] border border-caramel/25 bg-porcelain p-2 shadow-lift">
-              <CreationImage art="cookieStack" flavorArt="caramel" seed="story-cookie" alt="Cookies" className="w-full rounded-xl" />
-            </div>
-          </motion.div>
-
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 -z-0 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/22 blur-3xl"
+    <Section className="border-t border-espresso/10 bg-cream">
+      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="lg:col-span-5">
+          <CreationImage
+            art="cakeSlice"
+            flavorArt="chocolate"
+            seed="story-slice"
+            alt="A slice of layered cake"
+            className="!aspect-[4/5]"
           />
-        </div>
+        </Reveal>
 
-        {/* ------------------------------------------------ copy */}
-        <div className="order-1 lg:order-2">
-          <SectionHeading
-            eyebrow="A little about us"
-            title={
-              <>
-                A bakery in Kigali that loves{' '}
-                <span className="italic text-caramel">a good slice of cake</span>
-              </>
-            }
-            lead="We bake cakes and treats for birthdays, weddings and everyday gatherings. Tell us what you like and who you are sharing it with."
-          />
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+          <Reveal>
+            <p className="eyebrow text-caramel">Our story</p>
+            <h2 className="mt-5 text-[clamp(2.1rem,4.2vw,3.2rem)] font-light leading-[1.1] text-espresso">
+              A bakery in Kigali that loves{' '}
+              <span className="italic text-caramel">a good slice of cake.</span>
+            </h2>
+            <p className="mt-7 max-w-lg font-display text-[1.15rem] font-light leading-[1.75] text-cocoa/85">
+              We bake cakes and treats for birthdays, weddings and everyday gatherings. Tell us
+              what you like and who you are sharing it with, and we will make it for your date.
+            </p>
+          </Reveal>
 
-          <div className="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <ul className="mt-12 border-b border-espresso/12">
             {VALUES.map((value, i) => (
-              <Reveal key={value.title} delay={i * 0.07}>
-                <div className="border-l-2 border-caramel/35 pl-4">
-                  <h3 className="font-display text-[1.05rem] text-espresso">{value.title}</h3>
-                  <p className="mt-1.5 text-[0.875rem] leading-relaxed text-cocoa/65">{value.body}</p>
+              <Reveal key={value.title} delay={i * 0.06} as="li">
+                <div className="grid gap-1 border-t border-espresso/12 py-5 sm:grid-cols-[13rem_1fr] sm:gap-8">
+                  <h3 className="font-display text-[1.2rem] font-light text-espresso">
+                    {value.title}
+                  </h3>
+                  <p className="text-[0.9rem] leading-relaxed text-cocoa/75">{value.body}</p>
                 </div>
               </Reveal>
             ))}
-          </div>
+          </ul>
 
-          <div className="mt-10 grid grid-cols-2 gap-5 border-t border-caramel/25 pt-8 sm:grid-cols-4">
-            {STATS.map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 0.06}>
-                <p className="font-display text-[1.7rem] leading-none text-espresso">{stat.value}</p>
-                <p className="mt-2 text-[0.72rem] uppercase tracking-[0.12em] text-cocoa/70">
-                  {stat.label}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-10">
-            <Button to="/about" variant="outline">
+          <div className="mt-12 flex items-end justify-between gap-8">
+            <Link to="/about" className="maison-link mb-2 text-espresso">
               Read our story
-            </Button>
+            </Link>
+            <Reveal delay={0.1} className="w-36 shrink-0 md:w-48">
+              <CreationImage
+                art="cupcake"
+                flavorArt="vanilla"
+                seed="story-cupcake"
+                alt="A decorated cupcake"
+                className="!aspect-[3/4]"
+              />
+            </Reveal>
           </div>
         </div>
       </div>

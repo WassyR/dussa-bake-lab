@@ -92,7 +92,7 @@ export default function Creations() {
         lead="Choose your cookies, cupcakes or loaflets, or ask us for a birthday or wedding cake quote. Example photos are for inspiration."
         crumbs={[{ label: 'Menu' }]}
       >
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
           {categories.map((c) => (
             <button
               key={c.id}
@@ -100,10 +100,10 @@ export default function Creations() {
               onClick={() => setParam('category', category === c.id ? 'all' : c.id)}
               aria-pressed={category === c.id}
               className={classNames(
-                'rounded-full border px-4 py-2 text-[0.8125rem] font-medium transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+                'border-b pb-2 font-sans text-[0.66rem] font-medium uppercase tracking-[0.22em] transition-colors duration-300 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-espresso',
                 category === c.id
-                  ? 'border-accent bg-accent text-accent-contrast shadow-soft'
-                  : 'border-on-deep/35 bg-on-deep/5 text-on-deep/90 hover:border-accent hover:bg-on-deep/10 hover:text-on-deep',
+                  ? 'border-espresso text-espresso'
+                  : 'border-transparent text-cocoa/65 hover:text-espresso',
               )}
             >
               {c.name}
@@ -128,14 +128,14 @@ export default function Creations() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search cakes, flavours, occasions…"
               aria-label="Search the menu"
-              className="h-11 w-full rounded-full border border-caramel/25 bg-porcelain pl-11 pr-4 text-[0.875rem] text-espresso placeholder:text-cocoa/65 focus:border-caramel focus:outline-none"
+              className="h-11 w-full rounded-none border border-caramel/25 bg-porcelain pl-11 pr-4 text-[0.875rem] text-espresso placeholder:text-cocoa/65 focus:border-caramel focus:outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className="flex h-11 items-center gap-2 rounded-full border border-caramel/25 bg-porcelain px-4 text-[0.8125rem] font-medium text-espresso transition-colors hover:border-caramel md:hidden"
+            className="flex h-11 items-center gap-2 rounded-none border border-caramel/25 bg-porcelain px-4 text-[0.8125rem] font-medium text-espresso transition-colors hover:border-caramel md:hidden"
             aria-expanded={showFilters}
           >
             <SlidersHorizontal size={15} strokeWidth={1.8} />
@@ -150,7 +150,7 @@ export default function Creations() {
               id="occasion-filter"
               value={occasion}
               onChange={(e) => setParam('occasion', e.target.value)}
-              className="h-11 rounded-full border border-caramel/25 bg-porcelain px-4 pr-8 text-[0.8125rem] text-espresso focus:border-caramel focus:outline-none"
+              className="h-11 rounded-none border border-caramel/25 bg-porcelain px-4 pr-8 text-[0.8125rem] text-espresso focus:border-caramel focus:outline-none"
             >
               <option value="">All occasions</option>
               {occasions.map((o) => (
@@ -167,7 +167,7 @@ export default function Creations() {
               id="sort-order"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="h-11 rounded-full border border-caramel/25 bg-porcelain px-4 pr-8 text-[0.8125rem] text-espresso focus:border-caramel focus:outline-none"
+              className="h-11 rounded-none border border-caramel/25 bg-porcelain px-4 pr-8 text-[0.8125rem] text-espresso focus:border-caramel focus:outline-none"
             >
               {SORTS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -220,7 +220,7 @@ export default function Creations() {
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-16 rounded-[2rem] border border-dashed border-caramel/35 bg-porcelain/60 px-8 py-16 text-center"
+                className="mt-16 rounded-none border border-dashed border-caramel/35 bg-porcelain/60 px-8 py-16 text-center"
               >
                 <h2 className="font-display text-2xl text-espresso">No items match your search</h2>
                 <p className="mx-auto mt-3 max-w-sm text-[0.9375rem] text-cocoa/60">
@@ -236,7 +236,7 @@ export default function Creations() {
             )}
           </AnimatePresence>
 
-          <div className="mt-16 rounded-[2rem] border border-caramel/22 bg-porcelain p-8 text-center md:p-12">
+          <div className="mt-16 rounded-none border border-caramel/22 bg-porcelain p-8 text-center md:p-12">
             <h2 className="font-display text-[clamp(1.5rem,3vw,2.1rem)] text-espresso">
               Not seeing what you had in mind?
             </h2>

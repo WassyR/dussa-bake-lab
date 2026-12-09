@@ -42,7 +42,7 @@ export default function OrderTimeline({ status = 'new', className = '' }) {
 
             <span
               className={classNames(
-                'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[0.7rem] font-semibold transition-all duration-400',
+                'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-none border text-[0.7rem] font-semibold transition-all duration-400',
                 done && 'border-caramel bg-caramel text-espresso',
                 active && 'border-espresso bg-espresso text-cream',
                 !done && !active && 'border-caramel/30 bg-porcelain text-cocoa/40',
@@ -60,7 +60,7 @@ export default function OrderTimeline({ status = 'new', className = '' }) {
               >
                 {s.label}
                 {active && (
-                  <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-gold/25 px-2 py-0.5 text-[0.62rem] uppercase tracking-[0.1em] text-cocoa">
+                  <span className="ml-2 inline-flex items-center gap-1 rounded-none bg-gold/25 px-2 py-0.5 text-[0.62rem] uppercase tracking-[0.1em] text-cocoa">
                     Now
                   </span>
                 )}

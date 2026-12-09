@@ -10,6 +10,12 @@ import { useTheme } from '../context/ThemeContext'
 import { classNames } from '../lib/format'
 import { Button } from './ui'
 
+/**
+ * The maison header, after Pierre Hermé: navigation in small spaced capitals
+ * on the left, the logo centred, the basket and the one call to action on the
+ * right. On a phone it becomes menu · logo · basket. No pills, no circles —
+ * plain icons and type, and a single hairline once the page scrolls.
+ */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -17,15 +23,12 @@ export default function Navbar() {
   const { isBright } = useTheme()
   const { pathname } = useLocation()
 
-  /**
-   * Over the hero the bar is transparent. The hero is a dark film in both
-   * themes, so its ink is always light there — following the theme instead
-   * put dark brown links on dark footage under the bright theme.
-   */
+  /* Over the hero the bar is transparent; under the chocolate theme the hero
+     is dark footage, so the ink turns light there. */
   const overHero = pathname === '/' && !scrolled
   const heroDark = overHero && !isBright
-  const heroInk = heroDark ? '#FAF3EA' : 'var(--color-espresso)'
-  const heroAccent = heroDark ? '#E9C08F' : 'var(--color-caramel)'
+  const ink = heroDark ? '#FAF3EA' : 'var(--color-espresso)'
+  const accent = heroDark ? '#E9C08F' : 'var(--color-caramel)'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -45,74 +48,81 @@ export default function Navbar() {
     }
   }, [menuOpen])
 
+  const linkTone = heroDark ? 'text-white/80 hover:text-white' : 'text-cocoa/80 hover:text-espresso'
+  const iconTone = heroDark ? 'text-white hover:opacity-70' : 'text-espresso hover:opacity-60'
+
   return (
     <>
       <header
         className={classNames(
           'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-          overHero
-            ? 'bg-transparent py-4'
-            : 'glass border-b border-caramel/18 py-2 shadow-[0_1px_24px_-12px_rgba(42,24,16,0.5)]',
+          overHero ? 'bg-transparent py-4' : 'border-b border-espresso/10 bg-cream/95 py-2 backdrop-blur-md',
         )}
       >
-        <nav className="container-x flex items-center justify-between gap-3 sm:gap-6" aria-label="Main">
-          <Link
-            to="/"
-            className="group flex shrink-0 items-center gap-2.5"
-            aria-label="Dussa BakeLab — home"
-          >
+        <nav
+          className="container-x grid grid-cols-[1fr_auto_1fr] items-center gap-4"
+          aria-label="Main"
+        >
+          {/* ------------------------------------------------ left */}
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className={classNames('-ml-2 flex h-11 w-11 items-center justify-center transition-opacity lg:hidden', iconTone)}
+              aria-label="Open menu"
+            >
+              <Menu size={20} strokeWidth={1.4} />
+            </button>
+
+            <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+              {NAV_LINKS.map((link) => (
+                <li key={link.to}>
+                  <NavLink
+                    to={link.to}
+                    className={({ isActive }) =>
+                      classNames(
+                        'eyebrow relative py-2 text-[0.66rem] transition-colors duration-300',
+                        linkTone,
+                        isActive && (heroDark ? '!text-white' : '!text-espresso'),
+                      )
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        {link.label}
+                        {isActive && (
+                          <motion.span
+                            layoutId="nav-active"
+                            className="absolute inset-x-0 -bottom-0.5 h-px"
+                            style={{ background: accent }}
+                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          />
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* ---------------------------------------------- centre */}
+          <Link to="/" className="flex justify-center" aria-label="Dussa BakeLab — home">
             <BrandLockup
-              markClass="h-11 w-11 md:h-12 md:w-12"
-              wordClass="text-[0.72rem] sm:text-[0.9rem]"
-              tone={overHero ? heroInk : 'var(--color-espresso)'}
-              accent={overHero ? heroAccent : 'var(--color-caramel)'}
+              markClass="h-10 w-10 md:h-11 md:w-11"
+              wordClass="text-[0.72rem] sm:text-[0.86rem]"
+              tone={ink}
+              accent={accent}
             />
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  className={({ isActive }) =>
-                    classNames(
-                      'relative rounded-full px-4 py-2.5 text-[0.875rem] font-medium transition-colors duration-300',
-                      heroDark
-                        ? 'text-white/80 hover:text-white'
-                        : 'text-cocoa/75 hover:text-espresso',
-                      isActive && (heroDark ? 'text-white' : 'text-espresso'),
-                    )
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      {link.label}
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-active"
-                          className={classNames(
-                            'absolute inset-x-3 -bottom-0.5 h-px',
-                            heroDark ? 'bg-[#E9C08F]' : 'bg-caramel',
-                          )}
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex items-center gap-2">
+          {/* ----------------------------------------------- right */}
+          <div className="flex items-center justify-end gap-1 sm:gap-3">
             <a
               href={CONTACT.phoneHref}
-              className={classNames(
-                'hidden items-center gap-2 rounded-full px-3 py-2 text-[0.8125rem] font-medium transition-colors xl:inline-flex',
-                heroDark ? 'text-white/75 hover:text-white' : 'text-cocoa/85 hover:text-espresso',
-              )}
+              className={classNames('eyebrow hidden items-center gap-2 text-[0.64rem] transition-colors 2xl:inline-flex', linkTone)}
             >
-              <Phone size={15} strokeWidth={1.8} />
+              <Phone size={13} strokeWidth={1.6} />
               {CONTACT.phoneDisplay}
             </a>
 
@@ -121,15 +131,10 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCart}
-              className={classNames(
-                'relative flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300',
-                heroDark
-                  ? 'border-white/30 text-white hover:bg-white/10'
-                  : 'border-caramel/30 text-espresso hover:border-caramel hover:bg-blush/60',
-              )}
+              className={classNames('relative -mr-2 flex h-11 w-11 items-center justify-center transition-opacity md:mr-0', iconTone)}
               aria-label={`Open order basket, ${count} item${count === 1 ? '' : 's'}`}
             >
-              <ShoppingBag size={18} strokeWidth={1.7} />
+              <ShoppingBag size={19} strokeWidth={1.4} />
               <AnimatePresence>
                 {count > 0 && (
                   <motion.span
@@ -137,7 +142,7 @@ export default function Navbar() {
                     initial={{ scale: 0.4, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
-                    className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[0.6875rem] font-semibold text-accent-contrast"
+                    className="absolute right-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[0.6rem] font-semibold text-accent-contrast"
                   >
                     {count}
                   </motion.span>
@@ -148,28 +153,20 @@ export default function Navbar() {
             {/* Wrapped rather than given `hidden` directly: the button's own
                 `inline-flex` would otherwise fight the display utility. */}
             <span className="hidden md:block">
-              <Button to="/order" size="sm" variant={overHero ? 'gold' : 'primary'}>
+              <Button
+                to="/order"
+                size="sm"
+                variant={heroDark ? 'outlineLight' : 'primary'}
+                className={heroDark ? '!border-white/60 !text-white hover:!bg-white hover:!text-espresso' : ''}
+              >
                 Order now
               </Button>
             </span>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className={classNames(
-                'flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden',
-                heroDark
-                  ? 'border-white/30 text-white hover:bg-white/10'
-                  : 'border-caramel/30 text-espresso hover:bg-blush/60',
-              )}
-              aria-label="Open menu"
-            >
-              <Menu size={19} strokeWidth={1.7} />
-            </button>
           </div>
         </nav>
       </header>
 
+      {/* ------------------------------------------------- the drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -179,44 +176,46 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
           >
             <div
-              className="absolute inset-0 bg-black/65 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/55"
               onClick={() => setMenuOpen(false)}
               aria-hidden="true"
             />
             <motion.div
-              className="grain absolute inset-y-0 right-0 flex w-[min(23rem,88vw)] flex-col bg-cream shadow-lift"
-              initial={{ x: '100%' }}
+              className="absolute inset-y-0 left-0 flex w-[min(24rem,90vw)] flex-col bg-cream"
+              initial={{ x: '-100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
+              exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 36 }}
             >
-              <div className="relative z-10 flex items-center justify-between border-b border-caramel/20 px-6 py-5">
-                <BrandLockup wordClass="text-[0.8rem]" tone="var(--color-espresso)" accent="var(--color-caramel)" />
+              <div className="flex items-center justify-between border-b border-espresso/10 px-6 py-4">
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-caramel/30 text-espresso"
+                  className="-ml-2 flex h-11 w-11 items-center justify-center text-espresso"
                   aria-label="Close menu"
                 >
-                  <X size={18} strokeWidth={1.7} />
+                  <X size={20} strokeWidth={1.4} />
                 </button>
+                <BrandLockup wordClass="text-[0.8rem]" tone="var(--color-espresso)" accent="var(--color-caramel)" />
+                <span className="w-11" aria-hidden="true" />
               </div>
 
-              <ul className="relative z-10 flex-1 overflow-y-auto px-6 py-6">
+              <ul className="flex-1 overflow-y-auto px-6 py-4">
                 {[{ label: 'Home', to: '/' }, ...NAV_LINKS].map((link, i) => (
                   <motion.li
                     key={link.to}
-                    initial={{ opacity: 0, x: 22 }}
+                    initial={{ opacity: 0, x: -18 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.06 + i * 0.05, duration: 0.45 }}
-                    className="border-b border-caramel/15 last:border-0"
+                    className="border-b border-espresso/10"
                   >
                     <NavLink
                       to={link.to}
+                      end={link.to === '/'}
                       className={({ isActive }) =>
                         classNames(
-                          'block py-4 font-display text-2xl transition-colors',
-                          isActive ? 'text-caramel' : 'text-espresso hover:text-choco',
+                          'block py-4 font-display text-[1.6rem] font-light transition-colors',
+                          isActive ? 'text-caramel' : 'text-espresso hover:text-caramel',
                         )
                       }
                     >
@@ -226,19 +225,19 @@ export default function Navbar() {
                 ))}
               </ul>
 
-              <div className="relative z-10 space-y-3 border-t border-caramel/20 px-6 py-6">
-                <div className="flex items-center justify-between gap-3 pb-1">
-                  <span className="text-[0.85rem] text-cocoa/70">Theme</span>
+              <div className="space-y-4 border-t border-espresso/10 px-6 py-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="eyebrow text-[0.62rem] text-cocoa/70">Theme</span>
                   <ThemeToggle />
                 </div>
-                <Button to="/order" className="w-full" sheen>
+                <Button to="/order" className="w-full">
                   Start an order
                 </Button>
                 <a
                   href={CONTACT.phoneHref}
-                  className="flex items-center justify-center gap-2 text-sm text-cocoa/70"
+                  className="eyebrow flex items-center justify-center gap-2 text-[0.64rem] text-cocoa/75"
                 >
-                  <Phone size={15} strokeWidth={1.8} /> {CONTACT.phoneDisplay}
+                  <Phone size={13} strokeWidth={1.6} /> {CONTACT.phoneDisplay}
                 </a>
               </div>
             </motion.div>

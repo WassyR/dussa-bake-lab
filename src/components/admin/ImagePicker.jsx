@@ -191,7 +191,7 @@ export function MediaModal({ images, onPick, onClose }) {
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-5">
       <div className="absolute inset-0 bg-espresso/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative flex max-h-[80vh] w-full max-w-3xl flex-col rounded-[1.5rem] border border-caramel/25 bg-cream shadow-lift">
+      <div className="relative flex max-h-[80vh] w-full max-w-3xl flex-col rounded-none border border-caramel/25 bg-cream shadow-lift">
         <header className="flex items-center justify-between border-b border-caramel/22 px-6 py-4">
           <h3 className="font-display text-[1.2rem] text-espresso">Your photos</h3>
           <button

@@ -182,7 +182,7 @@ export default function ProductsPanel({
           <Loader2 size={18} className="animate-spin" /> Loading the menu…
         </div>
       ) : visible.length === 0 ? (
-        <div className="mt-8 rounded-[2rem] border border-dashed border-caramel/35 bg-porcelain/60 p-14 text-center">
+        <div className="mt-8 rounded-none border border-dashed border-caramel/35 bg-porcelain/60 p-14 text-center">
           <h3 className="font-display text-xl text-espresso">
             {products.length === 0 ? 'No products yet' : 'Nothing matches that search'}
           </h3>
@@ -304,7 +304,7 @@ export default function ProductsPanel({
             className="absolute inset-0 bg-espresso/60 backdrop-blur-sm"
             onClick={() => setConfirmDelete(null)}
           />
-          <div className="relative w-full max-w-sm rounded-[1.5rem] border border-caramel/25 bg-cream p-6 shadow-lift">
+          <div className="relative w-full max-w-sm rounded-none border border-caramel/25 bg-cream p-6 shadow-lift">
             <h3 className="font-display text-[1.3rem] text-espresso">
               Delete “{confirmDelete.name}”?
             </h3>

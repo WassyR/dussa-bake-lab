@@ -536,7 +536,7 @@ function SetupPanel({ health, storage, secured, adminKey }) {
         ))}
       </div>
 
-      <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+      <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
         <h3 className="font-display text-[1.2rem] text-espresso">Connecting a database</h3>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-cocoa/65">
           Orders, products, photos and settings all live in one Postgres database. Any provider
@@ -565,7 +565,7 @@ function SetupPanel({ health, storage, secured, adminKey }) {
 
       <WhatsAppDoctor adminKey={adminKey} />
 
-      <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+      <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
         <h3 className="font-display text-[1.2rem] text-espresso">Orders on WhatsApp</h3>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-cocoa/65">
           Every order can land on your WhatsApp the moment it is placed, and you can reply with a
@@ -594,7 +594,7 @@ function SetupPanel({ health, storage, secured, adminKey }) {
         </p>
       </div>
 
-      <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+      <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
         <h3 className="font-display text-[1.2rem] text-espresso">
           WhatsApp updates for your customers
         </h3>
@@ -659,7 +659,7 @@ Dussa BakeLab · Kigali`}
         </p>
       </div>
 
-      <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+      <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
         <h3 className="font-display text-[1.2rem] text-espresso">Email notifications</h3>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-cocoa/65">
           To get an email the moment an order arrives, and to send customers a confirmation and

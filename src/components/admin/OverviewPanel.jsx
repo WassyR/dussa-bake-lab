@@ -111,7 +111,7 @@ export default function OverviewPanel({ orders, products, onGoToOrders, onGoToPr
 
       {/* ------------------------------------------------ new orders */}
       {view.awaiting.length > 0 && (
-        <section className="rounded-[1.5rem] border border-gold/45 bg-gold/10 p-6">
+        <section className="rounded-none border border-gold/45 bg-gold/10 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-display text-[1.2rem] text-espresso">Orders to confirm</h3>
@@ -152,7 +152,7 @@ export default function OverviewPanel({ orders, products, onGoToOrders, onGoToPr
 
       {/* ------------------------------------------- money & menu */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+        <section className="rounded-none border border-caramel/22 bg-porcelain p-6">
           <h3 className="font-display text-[1.2rem] text-espresso">Order totals</h3>
           <dl className="mt-4 space-y-3 text-[0.9rem]">
             <Row label="Last 7 days">
@@ -172,7 +172,7 @@ export default function OverviewPanel({ orders, products, onGoToOrders, onGoToPr
           </p>
         </section>
 
-        <section className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+        <section className="rounded-none border border-caramel/22 bg-porcelain p-6">
           <div className="flex items-start justify-between gap-3">
             <h3 className="font-display text-[1.2rem] text-espresso">Most ordered this month</h3>
             <Package size={18} strokeWidth={1.7} className="mt-1 shrink-0 text-caramel" />
@@ -203,7 +203,7 @@ export default function OverviewPanel({ orders, products, onGoToOrders, onGoToPr
 
       {/* ------------------------------------------------ menu nudges */}
       {(hidden > 0 || noPhoto > 0) && (
-        <section className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+        <section className="rounded-none border border-caramel/22 bg-porcelain p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="font-display text-[1.2rem] text-espresso">Your menu</h3>
@@ -249,7 +249,7 @@ function Row({ label, children }) {
 
 function DayList({ title, subtitle, orders, empty, onOpen }) {
   return (
-    <section className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+    <section className="rounded-none border border-caramel/22 bg-porcelain p-6">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="font-display text-[1.2rem] text-espresso">{title}</h3>
         <span className="text-[0.78rem] text-cocoa/50">{subtitle}</span>

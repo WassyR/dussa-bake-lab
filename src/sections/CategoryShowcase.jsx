@@ -1,76 +1,84 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
 import CreationImage from '../components/CreationImage'
-import { Section, SectionHeading, Flourish } from '../components/ui'
+import { Section } from '../components/ui'
 import { useCatalog } from '../context/CatalogContext'
 
-/** The flyer's "Our delicious creations" strip, rebuilt as an interactive rail. */
+/**
+ * "What we make", laid out the way Poilâne presents "Nos produits": the
+ * heading and a single link on the left, and the categories as full-bleed
+ * photographs on the right, each named in small capitals over the picture.
+ * The last category runs the full width of the grid, as a closing banner.
+ */
 export default function CategoryShowcase() {
   const { categories, products } = useCatalog()
   const categoryPhoto = category => category.photo || products.find(p => p.category === category.id && p.photo)?.photo
 
   return (
-    <Section id="creations" className="relative overflow-hidden bg-cream">
-      <div className="container-x">
-        <SectionHeading
-          align="center"
-          eyebrow="Something for everyone"
-          title="What we make"
-          lead="Cookies, classic and decorated cupcakes, cake loaflets, birthday cakes and custom wedding cakes. Choose a favourite or tell us what you are planning."
-        />
-        <Flourish className="mt-8" />
-
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {categories.map((category, i) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-70px' }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Link
-                to={`/creations?category=${category.id}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-caramel/22 bg-gradient-to-b from-porcelain to-cream p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-caramel/50 hover:shadow-lift"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 -top-24 h-48 bg-gold/0 blur-2xl transition-colors duration-700 group-hover:bg-gold/22"
-                />
-
-                <div className="relative mx-auto w-full max-w-[11rem] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-2">
-                  <CreationImage
-                    photo={categoryPhoto(category)}
-                    art={category.art}
-                    flavorArt={category.flavorArt}
-                    seed={`cat-${category.id}`}
-                    alt={`${categoryPhoto(category) ? '' : 'An example of '}${category.name.toLowerCase()}`}
-                    className="w-full rounded-2xl"
-                  />
-                </div>
-
-                <div className="relative mt-4 flex-1 text-center">
-                  <h3 className="text-[1.3rem] leading-tight text-espresso">{category.name}</h3>
-                  <p className="mt-1 text-[0.8125rem] italic text-caramel">{category.blurb}</p>
-                  <p className="mt-3 text-[0.8125rem] leading-relaxed text-cocoa/60">
-                    {category.description}
-                  </p>
-                </div>
-
-                <span className="relative mt-6 inline-flex items-center justify-center gap-1.5 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-espresso/70 transition-colors group-hover:text-caramel">
-                  Browse
-                  <ArrowUpRight
-                    size={14}
-                    strokeWidth={2}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </Link>
-            </motion.div>
-          ))}
+    <Section id="creations" className="bg-cream">
+      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.7fr] lg:gap-16">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <p className="eyebrow text-caramel">Something for everyone</p>
+          <h2 className="mt-4 text-[clamp(2.4rem,5vw,3.8rem)] font-light leading-[1.02] text-espresso">
+            What we make
+          </h2>
+          <p className="mt-6 max-w-sm font-display text-[1.125rem] font-light leading-[1.7] text-cocoa/85">
+            Cookies, classic and decorated cupcakes, cake loaflets, birthday cakes and custom
+            wedding cakes. Choose a favourite or tell us what you are planning.
+          </p>
+          <Link to="/creations" className="maison-link mt-9 text-espresso">
+            Browse the full menu
+          </Link>
         </div>
-        {categories.some(category => !categoryPhoto(category)) && <p className="mt-7 text-center text-[0.78rem] text-cocoa/65">Example photos for inspiration. Ask us for photos of our current work.</p>}
+
+        <ul className="grid grid-cols-2 gap-3 md:gap-4">
+          {categories.map((category, i) => {
+            const wide = i === categories.length - 1 && categories.length % 2 === 1
+            return (
+              <motion.li
+                key={category.id}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-70px' }}
+                transition={{ duration: 0.8, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className={wide ? 'col-span-2' : ''}
+              >
+                <Link
+                  to={`/creations?category=${category.id}`}
+                  className="group relative block overflow-hidden bg-blush"
+                >
+                  <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
+                    <CreationImage
+                      photo={categoryPhoto(category)}
+                      art={category.art}
+                      flavorArt={category.flavorArt}
+                      seed={`cat-${category.id}`}
+                      alt={`${categoryPhoto(category) ? '' : 'An example of '}${category.name.toLowerCase()}`}
+                      className={wide ? '!aspect-[2/1] md:!aspect-[5/2]' : '!aspect-[4/5]'}
+                    />
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-4 md:p-6">
+                    <h3 className="eyebrow text-[0.7rem] text-white md:text-[0.78rem]">
+                      {category.name}
+                    </h3>
+                    <p className="mt-1 hidden font-display text-[0.95rem] font-light italic text-white/85 sm:block">
+                      {category.blurb}
+                    </p>
+                  </div>
+                </Link>
+              </motion.li>
+            )
+          })}
+        </ul>
+        {categories.some(category => !categoryPhoto(category)) && (
+          <p className="text-center text-[0.78rem] text-cocoa/65 lg:col-start-2">
+            Example photos for inspiration. Ask us for photos of our current work.
+          </p>
+        )}
       </div>
     </Section>
   )

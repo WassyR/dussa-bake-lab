@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import CreationImage from '../components/CreationImage'
-import { Button, Section, SectionHeading } from '../components/ui'
+import { Button, Section } from '../components/ui'
 import { fromPrice, isQuoteProduct } from '../data/catalog'
 import { useCatalog } from '../context/CatalogContext'
 import { money, classNames } from '../lib/format'
 
 /**
- * "What are we celebrating?" — picking an occasion filters the catalogue live,
- * which is far friendlier than dropping people straight into a full menu.
+ * "What are we celebrating?" — picking an occasion filters the catalogue live.
+ * The occasions read as a row of small capitals with the active one
+ * underlined, like a maison's category bar, and the suggestions are
+ * photographs with names beneath, not cards in a box.
  */
 export default function OccasionFinder() {
   const { occasions, productsForOccasion } = useCatalog()
@@ -19,107 +20,94 @@ export default function OccasionFinder() {
   const matches = productsForOccasion(occasion.id).slice(0, 3)
 
   return (
-    <Section className="relative overflow-hidden bg-blush/45">
+    <Section className="border-t border-espresso/10 bg-cream">
       <div className="container-x">
-        <SectionHeading
-          align="center"
-          eyebrow="Occasion finder"
-          title="What are we celebrating?"
-          lead="Birthday, wedding, or a little surprise? Choose the occasion and have a look at some ideas."
-        />
-
-        <div className="mt-11 flex flex-wrap justify-center gap-2.5">
-          {occasions.map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              onClick={() => setActive(o.id)}
-              aria-pressed={active === o.id}
-              className={classNames(
-                'relative rounded-full border px-5 py-2.5 text-[0.85rem] font-medium transition-all duration-300',
-                active === o.id
-                  ? 'border-espresso bg-espresso text-cream shadow-soft'
-                  : 'border-caramel/30 bg-porcelain/70 text-cocoa hover:border-caramel hover:bg-porcelain',
-              )}
-            >
-              {o.label}
-            </button>
-          ))}
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-caramel">Occasions</p>
+          <h2 className="mt-4 text-[clamp(2.1rem,4.2vw,3.2rem)] font-light leading-[1.08] text-espresso">
+            What are we celebrating?
+          </h2>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-[2rem] border border-caramel/25 bg-porcelain shadow-soft">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="grid gap-8 p-7 md:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center"
-            >
-              <div className="flex items-center gap-6">
-                <div className="w-28 shrink-0 md:w-36">
-                  <CreationImage
-                    art={occasion.art}
-                    flavorArt={occasion.flavorArt}
-                    seed={`occ-${occasion.id}`}
-                    alt={`Cake inspiration for ${occasion.label.toLowerCase()}`}
-                    className="w-full rounded-xl"
+        {/* Scrolls sideways on a phone instead of wrapping into a pile. */}
+        <div className="-mx-5 mt-10 overflow-x-auto px-5 md:mx-0 md:px-0">
+          <div className="mx-auto flex w-max gap-7 border-b border-espresso/12 md:gap-10">
+            {occasions.map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                onClick={() => setActive(o.id)}
+                aria-pressed={active === o.id}
+                className={classNames(
+                  'eyebrow relative whitespace-nowrap pb-4 text-[0.64rem] transition-colors duration-300',
+                  active === o.id ? 'text-espresso' : 'text-cocoa/60 hover:text-espresso',
+                )}
+              >
+                {o.label}
+                {active === o.id && (
+                  <motion.span
+                    layoutId="occasion-active"
+                    className="absolute inset-x-0 -bottom-px h-px bg-espresso"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
-                </div>
-                <div>
-                  <h3 className="font-display text-[1.75rem] leading-tight text-espresso">
-                    {occasion.label}
-                  </h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-cocoa/65">
-                    {occasion.note}
-                  </p>
-                  <Link
-                    to={`/creations?occasion=${occasion.id}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-caramel underline-offset-4 hover:underline"
-                  >
-                    See everything for {occasion.label.toLowerCase()}
-                    <ArrowRight size={14} strokeWidth={2} />
-                  </Link>
-                </div>
-              </div>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
 
-              <ul className="grid gap-3 sm:grid-cols-3">
-                {matches.map((product) => (
-                  <li key={product.slug}>
-                    <Link
-                      to={`/creations/${product.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-caramel/20 bg-cream/70 p-4 transition-all duration-400 hover:-translate-y-1 hover:border-caramel/50 hover:bg-cream hover:shadow-soft"
-                    >
-                      <div className="mx-auto w-20 transition-transform duration-500 group-hover:scale-110">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-14 grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-center"
+          >
+            <div>
+              <h3 className="font-display text-[2rem] font-light italic leading-tight text-espresso">
+                {occasion.label}
+              </h3>
+              <p className="mt-4 max-w-sm font-display text-[1.1rem] font-light leading-[1.7] text-cocoa/85">
+                {occasion.note}
+              </p>
+              <Link to={`/creations?occasion=${occasion.id}`} className="maison-link mt-8 text-espresso">
+                Everything for {occasion.label.toLowerCase()}
+              </Link>
+            </div>
+
+            <ul className="grid grid-cols-3 gap-3 md:gap-6">
+              {matches.map((product) => (
+                <li key={product.slug}>
+                  <Link to={`/creations/${product.slug}`} className="group block text-center">
+                    <div className="overflow-hidden bg-blush">
+                      <div className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
                         <CreationImage
                           photo={product.photo}
                           art={product.art}
                           flavorArt={product.flavorArt}
                           seed={product.slug}
                           alt={product.name}
-                          className="w-full rounded-xl"
+                          className="!aspect-[4/5]"
                         />
                       </div>
-                      <h4 className="mt-3 text-center font-display text-[0.98rem] leading-snug text-espresso">
-                        {product.name}
-                      </h4>
-                      <p className="mt-1 text-center text-[0.75rem] text-cocoa/55">
-                        {fromPrice(product) === null ? 'Ask for a quote' : `${isQuoteProduct(product) || product.sizes.length > 1 ? 'From ' : ''}${money(fromPrice(product))}`}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+                    </div>
+                    <h4 className="mt-4 font-sans text-[0.62rem] font-medium uppercase leading-snug tracking-[0.14em] text-espresso md:text-[0.7rem]">
+                      {product.name}
+                    </h4>
+                    <p className="mt-1.5 text-[0.75rem] text-cocoa/70">
+                      {fromPrice(product) === null ? 'Ask for a quote' : `${isQuoteProduct(product) || product.sizes.length > 1 ? 'From ' : ''}${money(fromPrice(product))}`}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </AnimatePresence>
 
-        <div className="mt-10 text-center">
-          <Button to="/order" sheen>
-            Start your order
-            <ArrowRight size={16} strokeWidth={2} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Button>
+        <div className="mt-16 text-center">
+          <Button to="/order">Start your order</Button>
         </div>
       </div>
     </Section>

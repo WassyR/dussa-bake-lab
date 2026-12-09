@@ -38,7 +38,7 @@ export default function SealBadge({
         <text
           fill={ink}
           style={{
-            fontFamily: 'Outfit, sans-serif',
+            fontFamily: 'Jost, sans-serif',
             fontSize: '13px',
             fontWeight: 500,
             letterSpacing: '3.4px',

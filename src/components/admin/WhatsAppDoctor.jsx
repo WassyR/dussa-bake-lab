@@ -55,7 +55,7 @@ export default function WhatsAppDoctor({ adminKey }) {
   }
 
   return (
-    <div className="rounded-[1.5rem] border border-caramel/22 bg-porcelain p-6">
+    <div className="rounded-none border border-caramel/22 bg-porcelain p-6">
       <h3 className="font-display text-[1.2rem] text-espresso">Why is WhatsApp not delivering?</h3>
       <p className="mt-2 text-[0.9rem] leading-relaxed text-cocoa/65">
         This asks Meta directly rather than guessing. It checks your token, your number and both
